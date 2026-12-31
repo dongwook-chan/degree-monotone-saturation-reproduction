@@ -1,0 +1,549 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{15556C}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Five-vertex degree-monotone path saturation: an independent reproduction},
+pdfsubject={Proof and finite checks},pdfauthor={}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\hh}{h(n,5)}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\dm}{\mathop{\rm mp}}
+\newcommand{\casehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}
+\markright{\small Degree-monotone path saturation\hfill\qquad}
+\linespread{1.07}
+\raggedbottom
+
+\newcommand{\rowline}[1]{\par\noindent\makebox[\linewidth][c]{#1}\par}
+\newcommand{\blockrow}[2]{\rowline{\makebox[15mm]{#1}\makebox[99mm][l]{#2}}}
+\newcommand{\testrow}[5]{\rowline{\makebox[15mm]{#1}\makebox[15mm]{#2}%
+  \makebox[15mm]{#3}\makebox[24mm]{#4}\makebox[29mm]{#5}}}
+\newcommand{\valuerow}[3]{\rowline{\makebox[28mm][l]{#1}%
+  \makebox[41mm][l]{#2}\makebox[24mm][l]{#3}}}
+\begin{document}
+
+\thispagestyle{plain}
+\noindent{\LARGE\bfseries\raggedright \color{ink}Five-vertex degree-monotone path saturation\\[3pt]\large An independent reproduction with finite checks\par}
+\bigskip
+
+\noindent\textbf{Abstract.}
+This note independently reproduces the classification recorded by
+Caleshu, Infinilux and Matthew-Eucaristo (Q379). A path is degree-monotone if its vertex degrees in the ambient graph
+are nondecreasing in one orientation. Let $h(n,5)$ be the minimum number
+of edges in an $n$-vertex graph with no such five-vertex path in which every
+edge insertion creates one. For $n\ge 6$ we recover that $h(n,5)$ equals $\ceil{7n/6}$ if
+$n\equiv 0,1\pmod{6}$ or $n=9$, and $\ceil{7n/6}+1$ otherwise.
+The proof counts the components induced by vertices of degree two and
+classifies the few possible configurations at the rounded lower bound.
+In particular, the identity $h(n+6,5)=h(n,5)+7$ holds for all $n\ge10$
+and fails at $n=9$. Computation checks the blocks, small orders and a
+bounded family of candidates. The general lower bound uses a mathematical argument.
+
+\noindent\textbf{Keywords.} Graph saturation, degree-monotone paths, extremal graphs.
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 05C35, secondary 05C38.
+
+\section{Introduction}
+All graphs are finite and simple. Call an ordered path \emph{increasing}
+if its vertices are distinct and their degrees in the graph are weakly
+increasing. We count vertices when measuring a path. Write $\dm(G)$ for
+the largest order of an increasing path. Throughout, $G$ is \emph{saturated}
+if $\dm(G)\le4$ and $\dm(G+xy)\ge5$ for every nonedge $xy$.
+Both endpoint degrees change. An increasing path in $G+xy$ can consist
+entirely of old edges.
+
+Caro, Lauri and Zarb~\cite[Problem 7]{clz} asked for the exact minimum
+$\hh$ of $e(G)$ over saturated graphs of order $n$. In the notation of
+Davoodi~\cite{dav}, $\hh=\sigma_4(n)$, since his parameter $q$ bounds
+$\dm(G)$ before insertion. His Theorem~1.1, for $n>q\ge4$, gives
+$\hh\ge\ceil{7n/6}$ and determines the values at $6t$ and $6t+1$
+for $t\ge1$. Ran{\dj}elovi\'c~\cite[Proposition 9]{ran} also obtains
+these two values and identifies the four remaining classes in Section~5,
+immediately after Problem~15. That numbered problem concerns limits for
+general thresholds.
+
+The complete table below already appears in \cite{cal,inf,q}. The
+threshold in the corollary follows from that table. This reproduction
+claims neither priority nor a new theorem.
+
+\begin{theorem}\label{main}
+For $1\le n\le5$ the values of $\hh$ in order are $0,1,3,6,9$.
+For $t\ge1$, the values of $h(6t+i,5)-7t$ for $i=0,1,\ldots,5$
+are respectively $0,2,4,5,6,7$, with the single exception $h(9,5)=11$.
+\end{theorem}
+
+The key question is when rounding the known lower bound suffices.
+Equality limits how often a vertex of degree two can have two high-degree
+neighbors. The exception at order nine survives the local restrictions
+but cannot be repeated by adjoining a six-vertex block.
+
+\newpage
+\section{Prior bounds and the equality problem}
+We consulted the full WRS texts of both papers by He. Theorem~1
+of \cite{he1} gives $n+\ceil{(n-3)/12}$ at threshold five for $n\ge3$.
+Equation (3) counts both incidences of a returning chain. The insertion
+obstructions in Theorem~3 assume $\dm(G)\ge4$, and the construction
+in Theorem~4 requires threshold at least seven. In \cite[Theorem 1]{he2}
+the six-vertex shift holds for $n\ge2700$. Equations (3)--(5) use
+related incidence counts, and (7)--(8) reduce the calculation to orders
+at most $2705$, leaving terminal sums unevaluated. Neither text supplies
+the complete table or the least shift threshold. We do not assume
+byte identity with the Zenodo deposits.
+
+For $n\ge8$ in the four classes of interest, put $n=6s-\delta$, where
+$s\ge2$ and $1\le\delta\le4$. The rounded lower bound is $n+s$.
+We prove the following restriction before constructing examples.
+
+\begin{lemma}\label{lower}
+If a saturated graph of order $6s-\delta$ in this range has $n+s$
+edges, then $s=2$ and $\delta=3$.
+\end{lemma}
+
+\subsection{Counting incidences}
+Assume the hypotheses of Lemma~\ref{lower}. Write $B$ for the vertices
+of degree at least three, $H=G[B]$, $b=|B|$ and $m=e(H)$. Call the
+vertices in $B$ high. All degrees without a subscript refer to $G$.
+We use the following consequences of \cite[Lemmas 2.1 and 2.2]{dav}.
+
+Every component meets $B$. There is at most one leaf. If present, the
+leaf $L$ is adjacent to the unique maximum-degree vertex $z$, of degree
+at least four. The components induced by the degree-two vertices have
+one or two vertices, called \emph{singles} and \emph{pairs}, respectively.
+In the presence of $L$, no pair meets $z$ by an edge.
+
+For two nonadjacent local maxima, joining them permits no new increasing
+step on an old edge. An increasing path using the new edge must end with it, and the
+preceding path was increasing before insertion. Thus two local maxima
+at which no increasing four-vertex path ends must be adjacent. In
+particular $H$ has at most one isolated vertex, since such a vertex can
+have at most two predecessors. This is also the argument preceding
+\cite[inequality (2)]{dav}.
+
+Let $\ell$ count leaves and $r$ count singles. There are $s+b-m$
+degree-two components by the degree sum on $B$, as in
+\cite[inequality (1) and the following paragraph]{dav}. Indeed, the
+degree sum on $B$ is $2s+2b+\ell$, and subtracting $2m+\ell$ leaves
+two incidences per component. A pair can return to the same high vertex,
+using two incidences. A single must have two distinct high neighbors.
+Put $a=2s-b$ and $E=2m-b$. Consequently
+\par\smallskip\refstepcounter{equation}\label{count}
+\noindent\hfill$\displaystyle\sum_{v\in B}(d(v)-3)=a+\ell,\qquad
+r=2(s+b-m)-(n-b-\ell)=\delta+\ell-2a-E .$
+\hfill(\theequation)\par\smallskip\noindent
+Thus $a\ge0$, also when $\ell=1$ because $d(z)\ge4$. Moreover
+$E\ge-1$ and $E\equiv b\equiv a\pmod 2$.
+A connected component of $H$ on $k$ vertices with cycle rank $c$
+contributes $k-2+2c$ to $E$. Only an isolated vertex contributes negatively.
+
+\newpage
+\subsection{How to test an insertion}
+In each contradiction below we specify a nonedge whose insertion fails.
+We test increasing paths using the \emph{new} degrees. In particular,
+the high vertices of an increasing path form a suffix, all in one component of the
+new high subgraph. A degree-two vertex raised to degree three joins that
+subgraph. In the leafless cases the low prefix still has at most two
+vertices, since the new low subgraph is induced on a subset of the old
+one. If a pair vertex $x$ is raised, its sole remaining low neighbor
+is its former partner, which has no other low neighbor. Thus at most
+one low vertex can precede $x$ directly. This also holds for a pair
+returning to one high vertex.
+
+These bounds apply whether or not the inserted edge occurs on the path.
+Any increasing path avoiding both changed vertices existed previously.
+In particular, if a changed high component permits at most two high
+vertices on an increasing path, it cannot yield an increasing five-vertex path.
+
+\subsection{Excluding a leaf}
+Suppose $\ell=1$. If $a\ge2$, the excess sum in \eqref{count} is at
+least three, so uniqueness of the maximum gives $d(z)\ge5$. Since no
+pair is incident with $z$, we have $d_H(z)\ge4-r$. At most one other
+vertex is isolated in $H$, so $E\ge d_H(z)-2$. This gives $E+r\ge2$,
+contrary to $E+r=\delta+1-2a\le1$.
+
+For $a\le1$, uniqueness and \eqref{count} force $d(z)=4+a$ and all
+other high vertices have degree three. If such a vertex $w$ misses $z$,
+insert $Lw$. The new degrees are two and four. No old step becomes
+possible, and the new edge can only be traversed from $L$ to $w$,
+with no predecessor or successor. Thus $z$ is universal in $H$.
+As $b-1\le d(z)-1$ and $b=2s-a$, the possibilities are $b=4$
+when $a=0$, and $b=3,5$ when $a=1$.
+
+We first record an obstruction. Suppose $w$ has only $z$ as a high
+neighbor and has a neighbor $x$ in a pair. Insert $Lx$. Now
+$d(L)=2$ and $d(x)=3$ in the enlarged graph. The only newly allowed
+step on an old edge is $w$ to $x$, where the path stops, with at most two vertices
+before $w$. An increasing path using the new edge is a segment of
+$L,x,w,z$. Hence this configuration is impossible.
+
+If $b=3$, the vertex $z$ needs two singles, so $r\ge2$ and
+\eqref{count} forces $m=2$ and $r=2$. Both singles meet $z$, leaving two incidences at the outer vertices for a pair. If $b=5$, then $E\le3$,
+so $m=4$ and $r=0$. In both stars at least one outer vertex meets
+a pair, contradicting the obstruction.
+
+For $b=4$ we have $3\le m\le4$. If $m=4$, write $uv$ for the extra
+edge between outer vertices. A pair at $u$ followed by $u,v,z$
+is forbidden, and likewise at $v$. Since $r\le1$, they share one
+single. The remaining outer vertex meets a pair, again impossible.
+If $m=3$, the obstruction leaves only a star with no pairs.
+Its three outer vertices use three singles in total. Join $L$ to
+an outer vertex $w$. Now $w,z$ both have degree four. An increasing
+path can use at most one other outer vertex, preceded by at most one
+low vertex, and then at most $w,z$ in either order. This excludes a leaf.
+
+\newpage
+\subsection{Components consisting of vertices of degree three}
+Henceforth $\ell=0$. Equation~\eqref{count} gives $a\le2$.
+An isolated vertex $w$ of $H$ of degree three in $G$ cannot coexist
+with a vertex $z$ of maximum degree at least four. Both are local
+maxima, and after inserting $wz$ the last step must be from $w$ to $z$.
+There can be at most two vertices before $w$.
+
+Consider a component of $H$ all of whose vertices have degree three
+in $G$. If it contains a four-vertex path, neither endpoint has a
+low neighbor or a neighbor outside the path, since either would
+extend the path to five vertices. Both endpoints must therefore see
+all three other vertices, forcing a $K_4$. Its contribution of eight
+to $E$ is impossible since $E\le4$ and the other components contribute
+at least $-1$ in total.
+
+A connected graph of maximum degree at most three with no four-vertex
+path and at least three vertices is a triangle, a three-vertex path
+or a three-leaf star. Indeed a cycle must be a triangle with no
+attachments, and a tree of diameter two is a star. At any vertex
+starting a three-vertex path within such a component, a preceding
+pair would yield a forbidden path. Thus a triangle, a $P_3$ and a
+$K_{1,3}$ require at least three, four and six incidences with singles,
+respectively. The center of a $P_3$ cannot end an increasing path
+on four vertices. An increasing path reaching it via an end has at most one
+vertex before that end, and one reaching it directly from below
+has at most two predecessors. By the local maximum test, this $P_3$
+cannot coexist with an isolated vertex of $H$.
+
+\subsection{No excess above degree three}
+Suppose $a=0$. Then $E$ is even. A $P_3$ would exclude an isolated
+vertex, so $E\ge2$ and $r\le2$. The ends use all four available
+single incidences, leaving only isolated edges as other components.
+This would give $E=1$. A three-leaf star gives $E\ge2$ even with
+one isolated vertex by parity, and would require $2r\ge6$.
+A triangle also gives $E\ge2$ and $r\le2$. Two of its vertices
+must share a single $x$. Join $x$ to the third vertex. The resulting
+high component is a $K_4$ with three degree-three vertices having
+no low neighbors and one degree-four terminal vertex. An increasing
+path using the degree-four vertex last can have at most three predecessors.
+
+Only edges and at most one isolated vertex remain. Since $b$ is even,
+$H$ is a perfect matching and $r=\delta>0$. Suppose $A$ meets both
+a single and a pair vertex $x$. Join $x$ to the matching partner of
+$A$. The new high triangle has degrees $3,3,4$. Each degree-three
+vertex has at most one low predecessor in any low prefix, so even
+using the entire triangle gives at most four vertices.
+
+Consequently each high vertex meeting a single meets two singles.
+If two such vertices $A,B'$ belong to different matching edges,
+join their partners $C,D$. Only $C,D$ have degree four in this
+component, and before them one can use at most one of $A,B'$, with
+at most one low predecessor. Otherwise all singles meet one matching
+edge. Its ends and the two singles form a four-vertex component with
+a missing edge. Filling that edge cannot create a five-vertex path.
+
+\newpage
+\subsection{One unit of excess}
+Let $a=1$. There is one vertex $z$ of degree four, all other high
+vertices having degree three. By parity and \eqref{count}, $E=-1$
+or $1$. In the first case $H$ consists of an isolated vertex,
+necessarily $z$, and a nonempty matching. Since $r\le3$, the vertex
+$z$ has a pair neighbor $x$. Join $x$ to a matching endpoint $c$.
+The two degree-four vertices $z,c$ are nonadjacent, and the degree-three
+vertices $x$ and the partner of $c$ are nonadjacent. Thus the high
+suffix has at most two vertices.
+
+If $E=1$, then $r=\delta-3\le1$. If $z$ were isolated, the other
+components would have total contribution two to $E$, yet no component
+of order at least three consisting of degree-three vertices is possible
+with just two single incidences. Thus there is no isolated vertex.
+With no isolated vertex, a component of positive contribution
+must contribute exactly one. The formula $k-2+2c=1$ forces a tree
+of order three. It contains $z$, and all remaining components are edges.
+
+If $z$ is an end of the $P_3$, join a pair neighbor $x$ of $z$ to
+the opposite end $y$. The degree-four vertices $z,y$ are nonadjacent
+and the degree-three vertices $x$ and the center are nonadjacent.
+If $z$ is the center, it still has a pair neighbor $x$. If any separate
+edge of $H$ exists, join $x$ to an end of that edge. Once more the two
+degree-four vertices are nonadjacent and the degree-three vertices in
+the changed component form an independent set.
+
+It remains that $b=3$, $s=2$ and $z$ is the center. If $\delta=4$,
+the unique single meets an end $u$ of the path. The other low neighbor of $u$,
+$x$, belongs to a pair. Insert $xz$. The new degree of $z$ is five.
+The degree-three vertices $u,x$ form an edge, and the opposite end
+is isolated among degree-three vertices. An increasing path using both $u,x$
+has at most one low predecessor and can continue only to $z$.
+Using at most one degree-three vertex also gives order at most four.
+This leaves precisely the possible exception $\delta=3$, $n=9$.
+
+\subsection{Two units of excess}
+Let $a=2$. Parity and \eqref{count} force $\delta=4$ and $E=r=0$.
+Thus either $H$ is a perfect matching or it consists of a $P_3$,
+one isolated vertex and a matching. In the first case take a vertex
+$z$ of degree at least four, a pair neighbor $x$ and the matching
+partner $c$ of $z$. Insert $xc$. Of the three high vertices in this
+component only $x$ has degree three, so an increasing path using all three must
+start its high suffix at $x$, with at most one low predecessor.
+
+In the second case the isolated vertex $w$ has degree at least four.
+The $P_3$ cannot consist of degree-three vertices since $r=0$.
+Hence $w$ and one vertex $z$ of the $P_3$ have degree four.
+Join a pair neighbor $x$ of $w$ to $z$. The vertex $z$ becomes a
+strict maximum, so no new step on an old edge at $z$ is possible. An increasing path through
+$x$ has at most one low predecessor and can proceed to only one of
+$w,z$, which are nonadjacent and have no larger or equal neighbors.
+This proves Lemma~\ref{lower}. \hfill$\square$
+
+\newpage
+\section{Constructions and finite certificates}
+Use $+$ for disjoint union and $jF$ for $j$ disjoint copies of $F$,
+including the empty graph for $j=0$. The following list specifies the
+graphs completely. Each two-character word is one undirected edge.
+Labels in different copies are always distinct. The letters $a$ through
+$f$ here denote vertices, and $x$ is a single vertex label.
+
+\par\begingroup\setlength{\parskip}{0pt}\medskip
+\hrule height .5pt\smallskip
+\blockrow{Block}{Edges}
+\smallskip\hrule height .3pt\smallskip
+\blockrow{$F$}{\texttt{ab bc cd de ef fa ad}}
+\blockrow{$Q$}{\texttt{01 02 03 04 12 15 53 26 64 37 74}}
+\blockrow{$T$}{\texttt{01 12 20 34 45 53 06 63 17 74 28 85}}
+\blockrow{$R$}{\texttt{03 34 40 01 02 15 56 62 17 78 82}}
+\blockrow{$K$}{\texttt{01 02 03 12 13 23}}
+\blockrow{$J$}{\texttt{01 02 03 04 15 25 16 26 37 78 84 39 9x x4}}
+\smallskip\hrule height .5pt\endgroup\medskip
+
+Here $F$ is a six-cycle with a diameter, used in
+\cite[Theorem 2.5]{clz}, and $K=K_4$. The two triangles of $T$
+are joined by three internally disjoint two-edge paths. In $R$ the
+pair $3,4$ returns to vertex $0$. This illustrates why the incidence
+count must permit returning pairs.
+
+\casehead{Finite test.}
+For a tested graph $A$, compute $d_A$ and start with the list of
+one-term sequences $(v)$ for $v\in V(A)$. Four times replace the list
+by all extensions of each current sequence by one unused neighbor of
+its last vertex whose degree is at least the degree of that last vertex.
+By induction the list at step $i$ contains precisely all increasing
+paths of order $i+1$. Run the test first on $A$ and then from scratch
+on $A+uv$ (here meaning edge insertion) for every missing pair $u,v$.
+Before insertion the final list is empty for every graph tested
+below. Each entry $p/q$ counts successful insertions among $q$ nonedges.
+
+\par\begingroup\setlength{\parskip}{0pt}\medskip
+\hrule height .5pt\smallskip
+\testrow{$B$}{$|V(B)|$}{$e(B)$}{in $B$}{in $B+F$}
+\smallskip\hrule height .3pt\smallskip
+\testrow{$F$}{6}{7}{$8/8$}{$52/52$}
+\testrow{$Q$}{8}{11}{$17/17$}{$73/73$}
+\testrow{$T$}{9}{12}{$24/24$}{$86/86$}
+\testrow{$R$}{9}{11}{$25/25$}{$83/87$}
+\testrow{$K$}{4}{6}{$0/0$}{$32/32$}
+\testrow{$J$}{11}{14}{$41/41$}{$115/115$}
+\smallskip\hrule height .5pt\endgroup\medskip
+
+The entry $0/0$ denotes an empty test set. The four failures in $R+F$
+are \texttt{3a}, \texttt{3d}, \texttt{4a} and \texttt{4d}. For example,
+after inserting \texttt{3a}, vertices $0,a$ are nonadjacent degree-four
+vertices. The degree-three vertices $1,2,3,d$ are independent, so the
+high suffix has size at most two. This explains why $R$ cannot replace
+$T$ in the construction at order fifteen.
+
+\newpage
+\section{Exact values and the translation threshold}
+\begin{proof}[Proof of Theorem~\ref{main}]
+An insertion affects at most two blocks. A path before insertion lies
+in one block, and a new increasing path found in one or two blocks
+remains increasing when the untouched blocks are restored. The tests
+therefore prove saturation of the following graphs for each $t\ge1$.
+\par\begingroup\setlength{\parskip}{0pt}\medskip
+\hrule height .5pt\smallskip
+\valuerow{Order}{Graph}{Size}
+\smallskip\hrule height .3pt\smallskip
+\valuerow{$6t+2$}{$Q+(t-1)F$}{$7t+4$}
+\valuerow{$6t+3$}{$T+(t-1)F$}{$7t+5$}
+\valuerow{$6t+4$}{$K+tF$}{$7t+6$}
+\valuerow{$6t+5$}{$J+(t-1)F$}{$7t+7$}
+\smallskip\hrule height .5pt\endgroup\medskip
+These sizes are $n+s+1$ with $s=t+1$. Except at order nine they
+match Lemma~\ref{lower} together with the rounded lower bound. At
+order nine $R$ has eleven edges and attains that rounded bound.
+The other two residue classes follow from \cite[Theorem 1.1]{dav}.
+
+For $n\le4$ no insertion can produce a five-vertex path, so only
+$K_n$ is saturated. At order five, apply the finite test to each
+subset of the ten possible edges on five labeled vertices. Among
+the $1024$ subsets exactly ten give saturated graphs, all with nine
+edges. They are the copies of $K_5$ with one edge deleted.
+\end{proof}
+
+\begin{corollary}
+The least positive integer $N$ such that $h(n+6,5)=h(n,5)+7$
+for all $n\ge N$ is $10$.
+\end{corollary}
+\begin{proof}
+For $n\ge10$ both orders follow the same residue formula. But
+$h(15,5)-h(9,5)=19-11=8$.
+\end{proof}
+
+\casehead{Additional checks.}
+As a separate check, we enumerated the boundary
+configurations with $e=n+2$ at orders $8$ through $11$. We ordered
+high degrees nonincreasingly, labeled the high vertices, chose $H$
+and assigned the low components as multisets of endpoint pairs.
+The possible leaf was attached to the unique maximum. Returning pairs
+were allowed subject to the leaf restriction. After discarding configurations
+with more than one isolated vertex in $H$, the respective counts are $370,664,804,587$.
+These are enumeration counts, not isomorphism counts. The only passing
+configuration is $R$ at order nine. This check is redundant for the
+general lower bound.
+
+\newpage
+\section*{Comparison with the public manuscripts}
+Theorem~\ref{main} agrees at every order with \cite{cal,inf,q},
+including the exception at nine. Each table implies the shift from
+ten, whether or not its source singles out that threshold.
+Lemma~\ref{lower} concerns $1\le 6e(G)-7n\le4$ at $n\ge8$.
+
+\casehead{Caleshu.}
+The two lemmas in \cite{cal} already exclude these defects except
+at $(n,e)=(9,11)$, starting at $n=6$. They distribute charges over
+high vertices. Here the leaf case with $a\ge2$ collapses via
+$E+r\ge2$, and the leafless proof separates the three values of $a$.
+The blocks are identical up to relabelling. In the order shown, the
+following strings map source labels to the labels of Section~3.
+\[
+\begin{array}{ccll}
+\text{Source}&\text{Here}&\text{Source labels}&\text{Images}\\ \hline
+H&F&\mathtt{apqbsr}&\mathtt{abcdef}\\
+E&R&\mathtt{abpqrsuxy}&\mathtt{125678034}\\
+R&Q&\mathtt{uabxcydz}&\mathtt{01264735}\\
+T&T&\mathtt{abcdefxyz}&\mathtt{012345678}\\
+L&J&\mathtt{abpqrsucdxy}&\mathtt{34789x01256}\\
+K&K&\mathtt{abcd}&\mathtt{0123}
+\end{array}
+\]
+
+\casehead{Infinilux.}
+The four residue notes in \cite{inf} split the same lower-bound
+question by congruence class. Their $(T,h_0,a)$ corresponds to
+$(a+\ell,E,r)$ here. The blocks called $J$ in residues two, three
+and five are respectively $Q,T,J$ here. The exceptional $L$ is $R$,
+and the remaining blocks are $K_4$ and $F$. The notes give insertion
+arguments by type. The collection also credits Shin's residue-two
+development~\cite{shin}.
+
+\casehead{Q379.}
+Sections 1--4 of \cite{q} combine structural reductions with finite
+enumeration (561 ordered constructions, 197 multiset descriptions).
+Our boundary check uses different filters and is supplementary.
+Their $R,X,K,D$ correspond to $F,R,K,J$. Their $B,C$ differ from
+$Q,T$ respectively. The maximum degrees of $C,T$ are four and three,
+and $B$ has four degree-two vertices against three in $Q$.
+The row for $C$ in Section~5 lists thirteen edges, but its edge file
+gives twelve, yielding $12+7(t-1)=7t+5$. The failure of $X+R$ there
+is the failure of $R+F$ here.
+
+\newpage
+\section*{Appendix. Reproducing the finite test}
+The following alternative procedure checks all insertions at once.
+It uses the orders and edge lists of Section~3. For two copies of $F$,
+relabel the second by replacing \texttt{abcdef} with \texttt{ghijkl}
+in order. Assign a flag to the original graph and to each missing
+edge, initially false.
+\begin{enumerate}
+\item Enumerate ordered tuples of five distinct vertices, keeping one
+orientation per reversal pair. Count the absent consecutive edges.
+If there are two or more, discard the tuple.
+\item If exactly one edge is absent, test the tuple only for insertion
+of that edge. If none are absent, test it for the original graph and
+for \emph{every} insertion, including insertions off the path.
+\item For each test increase the original degree of each tuple vertex
+by one if it is an endpoint of the inserted edge. Set the corresponding
+flag if the five degrees are weakly increasing or weakly decreasing.
+\end{enumerate}
+Saturation means that the original flag stays false and every insertion
+flag becomes true. For example, inserting \texttt{07} in $J$ gives
+\texttt{x9370} with degrees $2,2,3,3,5$. For the same
+insertion in $Q$, the path \texttt{64730} has degrees $2,3,3,3,5$
+and uses only old edges. This procedure also works for
+the five-vertex check by taking each subset of the ten edges in turn.
+
+\section*{Scope and provenance}
+A human specified only the objective and verification criteria.
+AI agents (OpenAI Codex) conducted the exploration, developed the
+proof, checked the literature, wrote this text and implemented and ran
+the checks. The two programs use path extension and tuple enumeration
+respectively. Both cover the block tests and orders one through five.
+Only the former enumerates the boundary family. These checks do not
+certify the general argument or the external manuscripts.
+
+\casehead{Reading the certificates.}
+Run \texttt{check.py} for the formula, table and boundary checks.
+The independent \texttt{certify.py} emits one row per insertion,
+including the four failures. In \texttt{witnesses.csv}, the last
+column records whether the displayed path uses the inserted edge.
+A zero certifies a path on old edges with recomputed degrees.
+The 473 insertions outside $R+F$ all succeed, as do 83 of its
+87 insertions.
+
+\newpage
+\begin{thebibliography}{9}
+\bibitem{cal}
+A. Caleshu, \href{https://github.com/Caleshu/math-conjectures/blob/a951e12e85cbff414f3fae3189942cd69130a74b/ResearchNotes/DegreeMonotoneP5Saturation.tex}{Exact Saturation Numbers for Five-Vertex Degree-Monotone Paths},
+research note, \texttt{a951e12e}, theorem and Lemmas 1--2.
+\bibitem{inf}
+Infinilux, \href{https://github.com/Infinilux/xiaoti-kuangzuo/blob/03428fc5242bc0e91a138600fdc0e7d6ccb4e6b5/adjacent-math/degree-monotone-saturation/paper/ExactFiveSaturation.md}{Complete classification of $h(n,5)$},
+\texttt{03428fc5}. Residue notes
+\href{https://github.com/Infinilux/xiaoti-kuangzuo/blob/03428fc5242bc0e91a138600fdc0e7d6ccb4e6b5/adjacent-math/degree-monotone-saturation/paper/ResidueTwo.md}{two}, \href{https://github.com/Infinilux/xiaoti-kuangzuo/blob/03428fc5242bc0e91a138600fdc0e7d6ccb4e6b5/adjacent-math/degree-monotone-saturation/paper/ResidueThree.md}{three},
+\href{https://github.com/Infinilux/xiaoti-kuangzuo/blob/03428fc5242bc0e91a138600fdc0e7d6ccb4e6b5/adjacent-math/degree-monotone-saturation/paper/ResidueFour.md}{four} and \href{https://github.com/Infinilux/xiaoti-kuangzuo/blob/03428fc5242bc0e91a138600fdc0e7d6ccb4e6b5/adjacent-math/degree-monotone-saturation/paper/ResidueFive.md}{five}.
+\bibitem{q}
+Matthew-Eucaristo, \href{https://github.com/Matthew-Eucaristo/math-problems/blob/df9f5a516ae7c174f5f73dd617b58a9418a1450f/problems/monotone-five/README.md}{Exact saturation for degree-monotone paths on five vertices},
+Q379, \texttt{df9f5a51}, Sections 1--5 and \href{https://github.com/Matthew-Eucaristo/math-problems/blob/df9f5a516ae7c174f5f73dd617b58a9418a1450f/problems/monotone-five/blocks.txt}{block list}.
+\bibitem{shin}
+Young Jae Shin, \href{https://github.com/young3325/Degree-Monotone-Path-Saturation/tree/cdb9af1145a15e4769371fcbdb6fd40ee3658c51}{Degree-Monotone-Path-Saturation},
+residue two, \texttt{cdb9af11}.
+\bibitem{clz}
+Y. Caro, J. Lauri and C. Zarb,
+The saturation number for the length of degree monotone paths,
+\emph{Discuss. Math. Graph Theory} \textbf{35} (2015), 557--569.
+DOI \href{https://doi.org/10.7151/dmgt.1817}{10.7151/dmgt.1817}. Preprint \href{https://arxiv.org/abs/1409.5213v1}{arXiv:1409.5213v1}.
+
+\bibitem{dav}
+A. Davoodi,
+Degree-monotone path saturation with bounded average degree,
+preprint (2026), \href{https://arxiv.org/abs/2612.23384v1}{arXiv:2612.23384v1}.
+DOI \href{https://doi.org/10.48550/arXiv.2612.23384}{10.48550/arXiv.2612.23384}.
+
+\bibitem{he1}
+Z. He, Degree-monotone path saturation: linear edge bounds and explicit
+insertion obstructions, version 1.0 (2026).
+Full text at \href{https://worldresearchstate.com/research/papers/WRS-P007679/v/1/paper.pdf}{WRS-P007679, v1}.
+
+\bibitem{he2}
+Z. He, A six-vertex translation law and a bounded formula for
+degree-monotone path saturation, version 1.0 (2026).
+Full text at \href{https://worldresearchstate.com/research/papers/WRS-P010255/v/1/paper.pdf}{WRS-P010255, v1}.
+
+\bibitem{ran}
+\v{Z}. Ran{\dj}elovi\'c,
+On the saturation number for degree-monotone paths,
+preprint (2026), \href{https://arxiv.org/abs/2612.26514v1}{arXiv:2612.26514v1}.
+DOI \href{https://doi.org/10.48550/arXiv.2612.26514}{10.48550/arXiv.2612.26514}.
+\end{thebibliography}
+\end{document}
